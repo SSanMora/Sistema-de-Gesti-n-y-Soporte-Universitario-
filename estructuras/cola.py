@@ -43,7 +43,7 @@ class Cola:
             # Actualizamos la referencia al ultimo nodo
             self.final = nuevo_nodo
 
-    # Retira y devuelve la solicitud que esta al frende de la cola
+    # Retira y devuelve la solicitud que esta al frente de la cola
     def desencolar(self):
 
         # Si la cola esta vacia, no hay solicitudes que retirar
@@ -72,5 +72,44 @@ class Cola:
 
         # Devolvemos la solicitud que esta al frente de la cola
         return self.frente.solicitud
+
+    # Elimina una solicitud de la cola utilizando su identificador
+    def eliminar_por_id(self, id_solicitud):
+
+        # Comenzamos el recorrido desde el frente de la cola
+        actual = self.frente
+
+        # Guardamos el nodo anterior al que estamos revisando
+        anterior = None
+
+        # Recorremos la cola hasta encontrar el identificador
+        while actual is not None:
+
+            # Comparamos el identificador de la solicitud actual
+            if actual.solicitud.id_solicitud == id_solicitud:
+
+                # Si el nodo es el primero de la cola 
+                if anterior is None:
+                    self.frente = actual.siguiente
+
+                else:
+                    # Conectamos el nodo anterior con el sgte
+                    anterior.siguiente = actual.siguiente
+
+                # Si eliminamos el último nodo, actualizamos el final
+                if actual == self.final:
+                    self.final = anterior
+
+                # Indicamos que la eliminacion fue exitosa
+                return True  
+
+            # Avanzamos al sgte nodo
+            anterior = actual
+            actual = actual.siguiente
+
+        # Si no encontramos el identificador, devolvemos False
+        return False
+
+    
 
     

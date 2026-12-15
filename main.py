@@ -3,7 +3,7 @@
 from modelos.solicitud import Solicitud
 from sistema.gestion_solicitudes import GestionSolicitudes
 from sistema.registro import buscar_solicitud, registrar_solicitud
-
+from sistema.consultas_reportes import ConsultasReportes
 
 # Creamos el gestor de solicitudes
 gestion = GestionSolicitudes()
@@ -70,7 +70,7 @@ def ejecutar_pruebas_registro():
     gestor_pruebas = GestionSolicitudes()
 
     assert buscar_solicitud(gestor_pruebas, "SOL-PRUEBA-001") is None
-.
+
     primera = registrar_solicitud(
         gestor_pruebas,
         " SOL-PRUEBA-001 ",
@@ -138,3 +138,70 @@ def ejecutar_pruebas_registro():
 
 
 ejecutar_pruebas_registro()
+
+# Pruebas manuales del módulo sistema/consultas_reportes.py
+def ejecutar_pruebas_consultas():
+    print("\nPRUEBAS DE CONSULTAS Y REPORTES")
+    gestor = GestionSolicitudes()
+    consultas = ConsultasReportes(gestor)
+
+    # Con el sistema vacío todo debe dar cero y listas vacías
+    assert consultas.listar_solicitudes() == []
+    assert consultas.consultar_por_estado("Pendiente") == []
+    assert consultas.generar_estadisticas() == {
+        "Pendiente": 0, "En atención": 0, "Resuelta": 0,
+        "Cancelada": 0, "Total": 0,
+    }
+
+    # Registramos 5 solicitudes y cambiamos algunos estados
+    for i in range(1, 6):
+        gestor.registrar_solicitud(Solicitud(
+            f"SOL-C{i}", "2026-12-14 10:00", f"Persona {i}",
+            "Estudiante", "Software", "Descripción de prueba", "Pendiente"
+        ))
+    gestor.atender_siguiente()                  # SOL-C1 -> En atención
+    gestor.atender_siguiente()                  # SOL-C2 -> En atención
+    gestor.cambiar_estado("SOL-C2", "Resuelta")
+    gestor.cambiar_estado("SOL-C3", "Cancelada")
+
+    # Listar: devuelve todas, en orden y sin duplicar registros
+    todas = consultas.listar_solicitudes()
+    assert [s.id_solicitud for s in todas] == [
+        "SOL-C1", "SOL-C2", "SOL-C3", "SOL-C4", "SOL-C5"
+    ]
+    assert todas[0] is gestor.solicitudes.buscar("SOL-C1")
+
+    # Consultar por cada estado
+    assert [s.id_solicitud for s in consultas.consultar_por_estado("Pendiente")] == ["SOL-C4", "SOL-C5"]
+    assert [s.id_solicitud for s in consultas.consultar_por_estado("En atención")] == ["SOL-C1"]
+    assert [s.id_solicitud for s in consultas.consultar_por_estado("Resuelta")] == ["SOL-C2"]
+    assert [s.id_solicitud for s in consultas.consultar_por_estado("Cancelada")] == ["SOL-C3"]
+
+    # Estado inválido o que no es texto
+    try:
+        consultas.consultar_por_estado("Inventado")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Se esperaba ValueError para un estado inválido.")
+
+    try:
+        consultas.consultar_por_estado(5)
+    except TypeError:
+        pass
+    else:
+        raise AssertionError("Se esperaba TypeError para un estado numérico.")
+
+    # Estadísticas: el total es la suma de los estados
+    estadisticas = consultas.generar_estadisticas()
+    assert estadisticas == {
+        "Pendiente": 2, "En atención": 1, "Resuelta": 1,
+        "Cancelada": 1, "Total": 5,
+    }
+
+    # Consultar no modifica ni duplica nada
+    assert len(consultas.listar_solicitudes()) == 5
+
+    print("Todas las pruebas de consultas y reportes pasaron.")
+
+ejecutar_pruebas_consultas()

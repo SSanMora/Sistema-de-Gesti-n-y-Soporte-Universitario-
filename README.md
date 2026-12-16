@@ -1,4 +1,4 @@
-# Sistema-de-Gesti-n-y-Soporte-Universitario-
+# Sistema-de-Gestión-y-Soporte-Universitario-
 Sistema de gestión de solicitudes de soporte técnico universitario - Proyecto final ADA
 
 ## Integrantes del equipo

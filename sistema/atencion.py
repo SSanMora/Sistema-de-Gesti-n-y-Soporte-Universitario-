@@ -15,7 +15,7 @@ ESTADOS_VALIDOS = (
 
 # Reglas de transicion permitidas segun el estado actual de la solicitud
 TRANSICIONES_VALIDAS = {
-    ESTADO_PENDIENTE: (ESTADO_EN_ATENCION, ESTADO_CANCELADA),
+    ESTADO_PENDIENTE: (ESTADO_CANCELADA,),
     ESTADO_EN_ATENCION: (ESTADO_RESUELTA, ESTADO_CANCELADA),
     ESTADO_RESUELTA: (),
     ESTADO_CANCELADA: (),
@@ -107,7 +107,8 @@ class AtencionSolicitudes:
         # Si la solicitud estaba pendiente, la retiramos de la cola FIFO
         # Esto conserva el orden de las demas pendientes y mantiene el historial en la lista enlazada
         if solicitud.estado == ESTADO_PENDIENTE:
-            self.gestion.cola_pendientes.eliminar_por_id(id_limpio)
+            if not self.gestion.cola_pendientes.eliminar_por_id(id_limpio):
+                return False
 
         # Actualizamos el estado directamente en la solicitud del historial
         solicitud.estado = nuevo_estado

@@ -69,6 +69,11 @@ class ListaEnlazada:
         # Comenzamos el recorrido desde el primer nodo
         actual = self.cabeza 
 
+        # Verificamos si la lista se encuentra vacia 
+        if actual is None:
+            print("No hay solicitudes registradas")
+            return
+
         # Recorremos la lista mientras existen nodos
         while actual is not None:
 

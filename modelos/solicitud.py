@@ -3,7 +3,7 @@
 
 class Solicitud:
 
-    # Inicializamos una nueva asolicitud con la informacion recibida
+    # Inicializamos una nueva solicitud con la informacion recibida
     def __init__(self, id_solicitud, fecha_hora, solicitante,
                  rol_solicitante, tipo, descripcion, estado):
 

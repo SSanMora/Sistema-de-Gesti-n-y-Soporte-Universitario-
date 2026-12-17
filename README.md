@@ -67,13 +67,13 @@ Para ejecutar la aplicación de consola no se requieren paquetes externos.
 Para utilizar la plataforma web, instalar Flask:
 
 ```powershell
-python -m pip install -r requirements.txt
+python -m pip install -r requerimientos.txt
 ```
 
 Si se utiliza el lanzador de Windows:
 
 ```powershell
-py -m pip install -r requirements.txt
+py -m pip install -r requerimientos.txt
 ```
 
 ### 5. Ejecutar la aplicación de consola
@@ -270,7 +270,7 @@ La interfaz web no reemplaza las estructuras de datos implementadas manualmente.
 .
 ├── main.py
 ├── app.py
-├── requirements.txt
+├── requerimientos.txt
 ├── modelos/
 │   └── solicitud.py
 ├── estructuras/
@@ -304,7 +304,7 @@ La interfaz web no reemplaza las estructuras de datos implementadas manualmente.
 |---|---|
 | `main.py` | Menú interactivo y entrada de datos de la aplicación de consola. |
 | `app.py` | Servidor Flask, rutas web y servicios API. |
-| `requirements.txt` | Dependencias necesarias para la plataforma web. |
+| `requerimientos.txt` | Dependencias necesarias para la plataforma web. |
 | `modelos/solicitud.py` | Modelo con ID, fecha y hora, solicitante, rol, tipo, descripción, estado y correo institucional opcional. |
 | `estructuras/lista_enlazada.py` | Nodos, inserción, búsqueda secuencial y recorrido. |
 | `estructuras/cola.py` | Cola enlazada, encolamiento, desencolamiento y eliminación por ID. |
@@ -366,12 +366,13 @@ En la revisión de la versión de consola se ejecutaron los 17 bloques de prueba
 - **No se encuentra main.py.** Abrir la terminal en la carpeta que contiene el archivo y ejecutar `python main.py`.
 - **No se encuentra app.py.** Comprobar que la terminal esté ubicada en la carpeta principal del proyecto.
 - **Python no se reconoce.** Comprobar la instalación con `py --version` o configurar Python en el PATH de Windows.
-- **No se encuentra Flask.** Ejecutar `python -m pip install -r requirements.txt`.
+- **No se encuentra Flask.** Ejecutar `python -m pip install -r requerimientos.txt`.
 - **No se encuentra un módulo llamado sistema o estructuras.** Ejecutar el programa desde la raíz del repositorio.
 - **El ID ya existe.** Elegir un identificador diferente para la nueva solicitud.
 - **No se puede resolver una solicitud.** Comprobar que exista y esté en atención.
 - **No se puede abrir la plataforma web.** Verificar que Flask esté ejecutándose y abrir `http://127.0.0.1:5000`.
 - **Los registros desaparecen al reiniciar Flask.** Es el comportamiento esperado porque la información se almacena en memoria y todavía no se utiliza una base de datos.
+- **No se encuentra el archivo de entrada.** Comprobar la carpeta actual con `Get-Location` y listar sus archivos con `Get-ChildItem`; ejecutar el comando desde la carpeta principal del proyecto.
 
 ## Equipo
 

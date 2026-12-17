@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Solicitudes | SoliEduc{% endblock %}
+
+{% block breadcrumb %}Solicitudes{% endblock %}
+
+{% block content %}
+
+<!-- ENCABEZADO -->
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">GESTIÓN</p>
+        <h1>Solicitudes</h1>
+        <p class="muted">
+            Consulta y realiza seguimiento a los requerimientos registrados.
+        </p>
+    </div>
+
+    <a class="btn btn-primary" href="{{ url_for('registrar') }}">
+        ＋ Nueva solicitud
+    </a>
+</div>
+
+<!-- CONTENEDOR PRINCIPAL -->
+<section class="panel">
+
+    <!-- FILTROS Y BÚSQUEDA -->
+    <div class="filters">
+
+        <label class="search-box">
+            <span>⌕</span>
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Buscar por ID o solicitante..."
+            >
+        </label>
+
+        <select id="statusFilter">
+            <option value="">Todos los estados</option>
+            <option value="Pendiente">Pendiente</option>
+            <option value="En atención">En atención</option>
+            <option value="Resuelta">Resuelta</option>
+            <option value="Cancelada">Cancelada</option>
+        </select>
+
+        <select id="typeFilter">
+            <option value="">Todos los tipos</option>
+            <option value="Conectividad">Conectividad</option>
+            <option value="Software">Software</option>
+            <option value="Hardware">Hardware</option>
+            <option value="Acceso">Acceso</option>
+            <option value="Otro">Otro</option>
+        </select>
+
+    </div>
+
+    <!-- TABLA DE SOLICITUDES -->
+    <div class="table-wrap">
+
+        <table id="requestsTable">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Solicitante</th>
+                    <th>Correo institucional</th>
+                    <th>Tipo</th>
+                    <th>Descripción</th>
+                    <th>Fecha</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody id="requestsBody">
+                <!-- Los registros se cargarán desde Flask -->
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- INFORMACIÓN INFERIOR -->
+    <div class="table-bottom">
+
+        <span id="tableCount">
+            Cargando solicitudes...
+        </span>
+
+        <span class="muted">
+            Información del sistema
+        </span>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/solicitudes.js') }}"></script>
+{% endblock %}

@@ -155,6 +155,61 @@ print("Resultado: CORRECTO")
 
 
 # ==========================================
+# PRUEBA 5A: CORREO INSTITUCIONAL OPCIONAL
+# ==========================================
+
+print("\nPRUEBA 5A: CORREO INSTITUCIONAL OPCIONAL")
+
+# Usamos un gestor independiente para no alterar las demas pruebas
+gestion_correo = GestionSolicitudes()
+
+solicitud_con_correo = registrar_solicitud(
+    gestion_correo,
+    "SOL-COR-001",
+    "Maria Lopez",
+    "Estudiante",
+    "Acceso",
+    "No puede ingresar a la plataforma",
+    "  maria.lopez@universidad.edu.co  "
+)
+
+solicitud_sin_correo = registrar_solicitud(
+    gestion_correo,
+    "SOL-COR-002",
+    "Juan Torres",
+    "Docente",
+    "Software",
+    "Error al abrir el programa"
+)
+
+solicitud_correo_vacio = registrar_solicitud(
+    gestion_correo,
+    "SOL-COR-003",
+    "Laura Ruiz",
+    "Administrativo",
+    "Hardware",
+    "El equipo presenta fallas",
+    "   "
+)
+
+assert isinstance(solicitud_con_correo, Solicitud)
+assert solicitud_con_correo.correo_institucional == "maria.lopez@universidad.edu.co"
+
+assert isinstance(solicitud_sin_correo, Solicitud)
+assert solicitud_sin_correo.correo_institucional is None
+
+assert isinstance(solicitud_correo_vacio, Solicitud)
+assert solicitud_correo_vacio.correo_institucional is None
+
+assert len(ConsultasReportes(gestion_correo).listar_solicitudes()) == 3
+
+print("El correo institucional se almacena sin espacios al inicio o al final.")
+print("El registro funciona cuando no se proporciona un correo.")
+print("Un correo vacio o con espacios se almacena como None.")
+print("Resultado: CORRECTO")
+
+
+# ==========================================
 # PRUEBA 6: REGISTRO DE ID DUPLICADO
 # ==========================================
 

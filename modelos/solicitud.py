@@ -5,7 +5,8 @@ class Solicitud:
 
     # Inicializamos una nueva solicitud con la informacion recibida
     def __init__(self, id_solicitud, fecha_hora, solicitante,
-                 rol_solicitante, tipo, descripcion, estado):
+                 rol_solicitante, tipo, descripcion, estado,
+                 correo_institucional=None):
 
         # Identificador unico de la solicitud
         self.id_solicitud = id_solicitud
@@ -20,11 +21,13 @@ class Solicitud:
         self.rol_solicitante = rol_solicitante
 
         # Categoria del problema que requiere atencion
-        self.tipo = tipo 
+        self.tipo = tipo
 
         # Explicacion breve del problema reportado
         self.descripcion = descripcion
 
-        # Estado actual de la solicitud 
+        # Estado actual de la solicitud
         self.estado = estado
-        
+
+        # Correo institucional del solicitante (opcional)
+        self.correo_institucional = correo_institucional

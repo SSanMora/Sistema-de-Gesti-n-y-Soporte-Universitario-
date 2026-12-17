@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}SoliEduc{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/estilos.css') }}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <!-- MENÚ LATERAL -->
+        <aside class="sidebar" id="sidebar">
+
+            <a class="brand" href="{{ url_for('inicio') }}">
+                <span class="brand-mark">S</span>
+
+                <span class="brand-text">
+                    <strong>SoliEduc</strong>
+                    <small>Soporte universitario</small>
+                </span>
+            </a>
+
+            <div class="side-label">
+                MENÚ PRINCIPAL
+            </div>
+
+            <nav class="side-nav">
+
+                <a class="{% if pagina == 'dashboard' %}active{% endif %}"
+                   href="{{ url_for('inicio') }}">
+                    <span class="nav-icon">▦</span>
+                    Panel principal
+                </a>
+
+                <a class="{% if pagina == 'solicitudes' %}active{% endif %}"
+                   href="{{ url_for('solicitudes') }}">
+                    <span class="nav-icon">▤</span>
+                    Solicitudes
+                </a>
+
+                <a class="{% if pagina == 'registrar' %}active{% endif %}"
+                   href="{{ url_for('registrar') }}">
+                    <span class="nav-icon">＋</span>
+                    Nueva solicitud
+                </a>
+
+                <a class="{% if pagina == 'atencion' %}active{% endif %}"
+                   href="{{ url_for('atencion') }}">
+                    <span class="nav-icon">◷</span>
+                    Atención
+                </a>
+
+                <a class="{% if pagina == 'reportes' %}active{% endif %}"
+                   href="{{ url_for('reportes') }}">
+                    <span class="nav-icon">▥</span>
+                    Reportes
+                </a>
+
+            </nav>
+
+            <!-- INFORMACIÓN INFERIOR -->
+            <div class="sidebar-bottom">
+
+                <div class="profile">
+
+                    <div class="avatar">AD</div>
+
+                    <div class="profile-info">
+                        <strong>Administrador</strong>
+                        <small>Coordinación TI</small>
+                    </div>
+
+                    <span class="profile-dots">•••</span>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="main-area">
+
+            <!-- ENCABEZADO -->
+            <header class="topbar">
+
+                <button class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Abrir menú">
+                    ☰
+                </button>
+
+                <div class="breadcrumb">
+                    SoliEduc
+                    <span>/</span>
+                    {% block breadcrumb %}Panel principal{% endblock %}
+                </div>
+
+                <div class="top-actions">
+
+                    <span class="today" id="todayLabel"></span>
+
+                    <!-- NOTIFICACIONES -->
+                    <div class="notification-container">
+
+                        <button class="icon-button"
+                                id="notificationButton"
+                                aria-label="Abrir notificaciones"
+                                aria-expanded="false"
+                                aria-controls="notificationPanel">
+
+                            ♧
+
+                            <span class="notification-badge"
+                                  id="notificationBadge"
+                                  hidden>
+                                0
+                            </span>
+
+                        </button>
+
+                        <!-- PANEL DE NOTIFICACIONES -->
+                        <div class="notification-panel"
+                             id="notificationPanel"
+                             hidden>
+
+                            <div class="notification-header">
+
+                                <div>
+                                    <h3>Notificaciones</h3>
+                                    <span id="notificationCount">No tienes notificaciones nuevas</span>
+                                </div>
+
+                                <button type="button"
+                                        id="markAllReadButton"
+                                        class="notification-mark-all">
+                                    Marcar todas como leídas
+                                </button>
+
+                            </div>
+
+                            <div class="notification-list"
+                                 id="notificationList">
+
+                                <p class="notification-empty">
+                                    No tienes notificaciones.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="avatar top-avatar">
+                        AD
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- CONTENIDO DE CADA PÁGINA -->
+            <section class="page-content">
+
+                {% block content %}
+                {% endblock %}
+
+            </section>
+
+
+            <!-- PIE DE PÁGINA -->
+            <footer class="footer">
+
+                © 2026 SoliEduc · Sistema de gestión de soporte técnico universitario
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT GENERAL -->
+    <script src="{{ url_for('static', filename='js/aplicacion.js') }}"></script>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+
+</html>

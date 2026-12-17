@@ -1,4 +1,6 @@
+
 # Sistema de gestión de solicitudes de soporte técnico universitario
+
 
 Proyecto final de Análisis y Diseño de Algoritmos I de la Universidad del Valle, Sede Tuluá. Aplicación de consola desarrollada en Python para registrar y gestionar solicitudes de soporte de estudiantes, docentes y personal administrativo.
 

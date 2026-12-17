@@ -1,140 +1,223 @@
-
-# Importamos las clases necesarias
-from modelos.solicitud import Solicitud
 from sistema.gestion_solicitudes import GestionSolicitudes
-from sistema.registro import buscar_solicitud, registrar_solicitud
+from sistema.registro import registrar_solicitud, buscar_solicitud
+from sistema.atencion import AtencionSolicitudes
+from sistema.consultas_reportes import ConsultasReportes
 
 
-# Creamos el gestor de solicitudes
+# Creamos los objetos principales del sistema
 gestion = GestionSolicitudes()
+atencion = AtencionSolicitudes(gestion)
+reportes = ConsultasReportes(gestion)
 
 
-# Registramos solicitudes de prueba
-solicitudes = [
-    Solicitud(
-        "SOL-001", "2026-12-13 14:00", "Ana Perez",
-        "Estudiante", "Conectividad", "Problema de internet", "Pendiente"
-    ),
-    Solicitud(
-        "SOL-002", "2026-12-13 14:10", "Carlos Gomez",
-        "Docente", "Equipos", "Problema de computador", "Pendiente"
-    ),
-    Solicitud(
-        "SOL-003", "2026-12-13 14:20", "Laura",
-        "Estudiante", "Software", "Error en plataforma", "Pendiente"
-    )
-]
+# Muestra las opciones disponibles en el sistema
+def mostrar_menu():
+
+    print("\n" + "=" * 45)
+    print("       SISTEMA DE SOPORTE TECNICO")
+    print("=" * 45)
+    print("1. Registrar solicitud")
+    print("2. Consultar solicitud por ID")
+    print("3. Listar todas las solicitudes")
+    print("4. Consultar solicitudes por estado")
+    print("5. Atender siguiente solicitud (FIFO)")
+    print("6. Resolver solicitud")
+    print("7. Cancelar solicitud")
+    print("8. Mostrar estadisticas")
+    print("9. Salir")
+    print("=" * 45)
 
 
-# Agregamos las solicitudes al sistema
-for solicitud in solicitudes:
-    gestion.registrar_solicitud(solicitud)
+# Solicita los datos y registra una nueva solicitud
+def opcion_registrar():
 
+    print("\n--- REGISTRAR SOLICITUD ---")
 
-# Consultamos las solicitudes pendientes
-pendientes = gestion.consultar_por_estado("Pendiente")
-
-print("SOLICITUDES PENDIENTES")
-
-for solicitud in pendientes:
-    print(solicitud.id_solicitud, "-", solicitud.solicitante)
-
-
-# Consultamos todas las solicitudes registradas
-todas = gestion.listar_solicitudes()
-
-print("\nTODAS LAS SOLICITUDES")
-
-for solicitud in todas:
-    print(
-        solicitud.id_solicitud,
-        "-",
-        solicitud.solicitante,
-        "-",
-        solicitud.estado
-    )
-
-# Consultamos las estadísticas del sistema
-estadisticas = gestion.generar_estadisticas()
-
-print("\nESTADISTICAS DEL SISTEMA")
-
-for estado, cantidad in estadisticas.items():
-    print(estado, ":", cantidad)
-
-    #nuevo
-
-# Pruebas manuales del módulo sistema/registro.py
-def ejecutar_pruebas_registro():
-    print("\nPRUEBAS DE REGISTRO Y BÚSQUEDA")
-    gestor_pruebas = GestionSolicitudes()
-
-    assert buscar_solicitud(gestor_pruebas, "SOL-PRUEBA-001") is None
-.
-    primera = registrar_solicitud(
-        gestor_pruebas,
-        " SOL-PRUEBA-001 ",
-        " Ana Pérez ",
-        "Estudiante",
-        "Conectividad",
-        "No puedo conectarme a la red",
-    )
-    assert isinstance(primera, Solicitud)
-    assert primera.id_solicitud == "SOL-PRUEBA-001"
-    assert primera.solicitante == "Ana Pérez"
-    assert primera.estado == "Pendiente"
-    assert buscar_solicitud(gestor_pruebas, "SOL-PRUEBA-001") is primera
-
-    segunda = registrar_solicitud(
-        gestor_pruebas,
-        "SOL-PRUEBA-002",
-        "Luis Gómez",
-        "Docente",
-        "Equipos",
-        "El computador no enciende",
-    )
-    assert isinstance(segunda, Solicitud)
-    assert len(gestor_pruebas.listar_solicitudes()) == 2
-
-    cantidad_antes = len(gestor_pruebas.listar_solicitudes())
-    assert registrar_solicitud(
-        gestor_pruebas,
-        "SOL-PRUEBA-001",
-        "Otra persona",
-        "Estudiante",
-        "Software",
-        "Descripción de prueba",
-    ) is False
-    assert len(gestor_pruebas.listar_solicitudes()) == cantidad_antes
+    id_solicitud = input("Ingrese el ID: ")
+    solicitante = input("Nombre del solicitante: ")
+    rol = input("Rol (Estudiante, Docente o Administrativo): ")
+    tipo = input("Tipo de solicitud: ")
+    descripcion = input("Descripcion del problema: ")
 
     try:
-        registrar_solicitud(
-            gestor_pruebas, "SOL-PRUEBA-003", "   ", "Estudiante",
-            "Software", "Descripción de prueba"
+        solicitud = registrar_solicitud(
+            gestion,
+            id_solicitud,
+            solicitante,
+            rol,
+            tipo,
+            descripcion
         )
-    except ValueError:
-        pass
-    else:
-        raise AssertionError("Se esperaba ValueError para un campo vacío.")
-    assert len(gestor_pruebas.listar_solicitudes()) == cantidad_antes
 
+        if solicitud is False:
+            print("\nError: ya existe una solicitud con ese ID.")
+        else:
+            print("\nSolicitud registrada correctamente.")
+            reportes.mostrar_solicitud(solicitud)
+
+    except (TypeError, ValueError) as error:
+        print("\nNo se pudo registrar la solicitud:", error)
+
+
+# Busca y muestra una solicitud mediante su identificador
+def opcion_consultar():
+
+    print("\n--- CONSULTAR SOLICITUD ---")
+
+    id_solicitud = input("Ingrese el ID de la solicitud: ")
 
     try:
-        registrar_solicitud(
-            gestor_pruebas, "SOL-PRUEBA-003", "María", "Estudiante",
-            "Software", 123
-        )
-    except TypeError:
-        pass
+        solicitud = buscar_solicitud(gestion, id_solicitud)
+
+        if solicitud is None:
+            print("\nNo se encontro una solicitud con ese ID.")
+        else:
+            reportes.mostrar_solicitud(solicitud)
+
+    except (TypeError, ValueError) as error:
+        print("\nError en la consulta:", error)
+
+
+# Muestra todas las solicitudes registradas
+def opcion_listar():
+
+    print("\n--- LISTADO DE SOLICITUDES ---")
+
+    reportes.mostrar_solicitudes()
+
+
+# Consulta las solicitudes que tengan un estado determinado
+def opcion_consultar_estado():
+
+    print("\n--- CONSULTAR POR ESTADO ---")
+
+    print("1. Pendiente")
+    print("2. En atención")
+    print("3. Resuelta")
+    print("4. Cancelada")
+
+    opcion = input("Seleccione el estado: ")
+
+    estados = {
+        "1": "Pendiente",
+        "2": "En atención",
+        "3": "Resuelta",
+        "4": "Cancelada",
+    }
+
+    if opcion not in estados:
+        print("\nOpcion no valida.")
+        return
+
+    solicitudes = reportes.consultar_por_estado(estados[opcion])
+
+    print("\nSolicitudes encontradas:", len(solicitudes))
+    reportes.mostrar_solicitudes(solicitudes)
+
+
+# Atiende la siguiente solicitud pendiente siguiendo el orden FIFO
+def opcion_atender():
+
+    print("\n--- ATENDER SIGUIENTE SOLICITUD ---")
+
+    solicitud = atencion.atender_siguiente()
+
+    if solicitud is None:
+        print("\nNo hay solicitudes pendientes para atender.")
     else:
-        raise AssertionError("Se esperaba TypeError para una descripción numérica.")
-    assert len(gestor_pruebas.listar_solicitudes()) == cantidad_antes
-
-    # Una búsqueda inexistente devuelve None; las pendientes entran a la cola.
-    assert buscar_solicitud(gestor_pruebas, "SOL-INEXISTENTE") is None
-    assert gestor_pruebas.cola_pendientes.consultar_frente() is primera
-
-    print("Todas las pruebas de registro y búsqueda pasaron.")
+        print("\nSolicitud asignada para atencion:")
+        reportes.mostrar_solicitud(solicitud)
 
 
-ejecutar_pruebas_registro()
+# Resuelve una solicitud que se encuentre en atencion
+def opcion_resolver():
+
+    print("\n--- RESOLVER SOLICITUD ---")
+
+    id_solicitud = input("Ingrese el ID de la solicitud: ")
+
+    try:
+        resultado = atencion.resolver_solicitud(id_solicitud)
+
+        if resultado:
+            print("\nLa solicitud fue resuelta correctamente.")
+        else:
+            print("\nNo se pudo resolver la solicitud.")
+            print("Verifique que exista y que este en atencion.")
+
+    except (TypeError, ValueError) as error:
+        print("\nError:", error)
+
+
+# Cancela una solicitud que no haya sido cerrada
+def opcion_cancelar():
+
+    print("\n--- CANCELAR SOLICITUD ---")
+
+    id_solicitud = input("Ingrese el ID de la solicitud: ")
+
+    try:
+        resultado = atencion.cancelar_solicitud(id_solicitud)
+
+        if resultado:
+            print("\nLa solicitud fue cancelada correctamente.")
+        else:
+            print("\nNo se pudo cancelar la solicitud.")
+            print("Verifique que exista y que su estado permita cancelarla.")
+
+    except (TypeError, ValueError) as error:
+        print("\nError:", error)
+
+
+# Muestra el resumen general de solicitudes
+def opcion_estadisticas():
+
+    print("\n--- ESTADISTICAS ---")
+
+    reportes.mostrar_estadisticas()
+
+
+# Ejecuta el menu principal del sistema
+def ejecutar_sistema():
+
+    while True:
+
+        mostrar_menu()
+
+        opcion = input("Seleccione una opcion: ").strip()
+
+        if opcion == "1":
+            opcion_registrar()
+
+        elif opcion == "2":
+            opcion_consultar()
+
+        elif opcion == "3":
+            opcion_listar()
+
+        elif opcion == "4":
+            opcion_consultar_estado()
+
+        elif opcion == "5":
+            opcion_atender()
+
+        elif opcion == "6":
+            opcion_resolver()
+
+        elif opcion == "7":
+            opcion_cancelar()
+
+        elif opcion == "8":
+            opcion_estadisticas()
+
+        elif opcion == "9":
+            print("\nGracias por utilizar el sistema.")
+            break
+
+        else:
+            print("\nOpcion no valida. Intente nuevamente.")
+
+
+# Punto de entrada del programa
+if __name__ == "__main__":
+    ejecutar_sistema()

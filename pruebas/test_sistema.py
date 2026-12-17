@@ -121,6 +121,79 @@ print("Resultado: CORRECTO")
 
 
 # ==========================================
+# PRUEBA 4A: ELIMINAR EL PRIMER ELEMENTO
+# ==========================================
+
+print("\nPRUEBA 4A: ELIMINAR EL PRIMER ELEMENTO")
+
+cola = Cola()
+
+cola.encolar(crear_solicitud("SOL-401", "Ana Perez"))
+cola.encolar(crear_solicitud("SOL-402", "Carlos Gomez"))
+cola.encolar(crear_solicitud("SOL-403", "Laura Martinez"))
+
+assert cola.eliminar_por_id("SOL-401") is True
+assert cola.consultar_frente().id_solicitud == "SOL-402"
+assert cola.desencolar().id_solicitud == "SOL-402"
+assert cola.desencolar().id_solicitud == "SOL-403"
+assert cola.desencolar() is None
+
+print("La cola elimina correctamente el primer elemento.")
+print("Los elementos restantes conservan su orden.")
+print("Resultado: CORRECTO")
+
+
+# ==========================================
+# PRUEBA 4B: ELIMINAR EL ULTIMO ELEMENTO
+# ==========================================
+
+print("\nPRUEBA 4B: ELIMINAR EL ULTIMO ELEMENTO")
+
+cola = Cola()
+
+cola.encolar(crear_solicitud("SOL-501", "Ana Perez"))
+cola.encolar(crear_solicitud("SOL-502", "Carlos Gomez"))
+cola.encolar(crear_solicitud("SOL-503", "Laura Martinez"))
+
+assert cola.eliminar_por_id("SOL-503") is True
+assert cola.desencolar().id_solicitud == "SOL-501"
+assert cola.desencolar().id_solicitud == "SOL-502"
+assert cola.desencolar() is None
+
+print("La cola elimina correctamente el ultimo elemento.")
+print("Los elementos restantes conservan su orden.")
+print("Resultado: CORRECTO")
+
+
+# ==========================================
+# PRUEBA 4C: ELIMINAR EL UNICO ELEMENTO
+# ==========================================
+
+print("\nPRUEBA 4C: ELIMINAR EL UNICO ELEMENTO")
+
+cola = Cola()
+
+cola.encolar(crear_solicitud("SOL-601", "Ana Perez"))
+
+assert cola.consultar_frente().id_solicitud == "SOL-601"
+assert cola.eliminar_por_id("SOL-601") is True
+assert cola.consultar_frente() is None
+assert cola.desencolar() is None
+
+# Comprobamos que la cola pueda volver a utilizarse
+# despues de quedar vacia.
+cola.encolar(crear_solicitud("SOL-602", "Carlos Gomez"))
+
+assert cola.consultar_frente().id_solicitud == "SOL-602"
+assert cola.desencolar().id_solicitud == "SOL-602"
+assert cola.consultar_frente() is None
+
+print("La cola queda vacia al eliminar su unico elemento.")
+print("La cola puede reutilizarse despues de quedar vacia.")
+print("Resultado: CORRECTO")
+
+
+# ==========================================
 # PRUEBA 5: REGISTRO DE SOLICITUDES
 # ==========================================
 

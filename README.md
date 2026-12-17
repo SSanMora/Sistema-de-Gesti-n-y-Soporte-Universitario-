@@ -1,4 +1,3 @@
-
 # Sistema de gestión de solicitudes de soporte técnico universitario
 
 Proyecto final de **Análisis y Diseño de Algoritmos I** de la Universidad del Valle, Sede Tuluá. Aplicación desarrollada en Python para registrar y gestionar solicitudes de soporte de estudiantes, docentes y personal administrativo.
@@ -327,7 +326,35 @@ Ambas estructuras guardan referencias a los mismos objetos de solicitud. Al aten
 
 ## Pruebas
 
-Las pruebas permiten comprobar el funcionamiento de las estructuras de datos y de las operaciones principales del sistema.
+El proyecto cuenta con **21 bloques de prueba** que permiten verificar el funcionamiento de las estructuras de datos, las operaciones de registro, la atención de solicitudes, las consultas y la generación de estadísticas.
+
+Las pruebas incluyen casos normales, validaciones, situaciones límite y manejo de errores.
+
+### Casos de prueba implementados
+
+| Prueba | Descripción |
+|---|---|
+| 1 | Creación del modelo de solicitud. |
+| 2 | Funcionamiento de la lista enlazada: inserción y búsqueda. |
+| 3 | Funcionamiento de la cola FIFO. |
+| 4 | Eliminación de solicitudes de la cola. |
+| 4A | Eliminación del primer elemento de la cola. |
+| 4B | Eliminación del último elemento de la cola. |
+| 4C | Eliminación del único elemento y reutilización de la cola vacía. |
+| 5 | Registro de solicitudes. |
+| 5A | Validación del correo institucional opcional. |
+| 6 | Rechazo de identificadores duplicados. |
+| 7 | Validación y búsqueda de solicitudes. |
+| 8 | Consulta de solicitudes por estado. |
+| 9 | Restricción de transiciones de estado. |
+| 10 | Cancelación de solicitudes pendientes. |
+| 11 | Atención de solicitudes siguiendo el orden FIFO. |
+| 12 | Cambios de estado de las solicitudes. |
+| 13 | Listado de solicitudes. |
+| 14 | Visualización de una solicitud específica. |
+| 15 | Visualización de una colección vacía. |
+| 16 | Generación de estadísticas del sistema. |
+| 17 | Consultas finales por estado. |
 
 ### Ejecutar las pruebas desde la terminal
 
@@ -359,7 +386,7 @@ Si una comprobación falla, Python muestra el error y detiene la ejecución. Si 
 TODAS LAS PRUEBAS FINALIZARON
 ```
 
-En la revisión de la versión de consola se ejecutaron los 17 bloques de prueba y finalizaron correctamente. Después de realizar modificaciones al proyecto, se recomienda ejecutar nuevamente las pruebas para verificar que no se hayan introducido errores.
+En la revisión del proyecto se ejecutaron correctamente los **21 bloques de prueba**, incluyendo las pruebas adicionales de eliminación del primer, último y único elemento de la cola, así como la validación del correo institucional opcional. Todas las comprobaciones finalizaron satisfactoriamente. Se recomienda ejecutar nuevamente las pruebas después de realizar modificaciones para verificar que el sistema continúe funcionando correctamente.
 
 ## Solución de problemas
 

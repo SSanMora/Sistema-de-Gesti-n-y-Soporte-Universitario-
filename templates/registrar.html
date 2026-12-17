@@ -1,0 +1,278 @@
+{% extends "base.html" %}
+
+{% block title %}Nueva solicitud | SoliEduc{% endblock %}
+
+{% block breadcrumb %}Nueva solicitud{% endblock %}
+
+{% block content %}
+
+<!-- ENCABEZADO -->
+<div class="page-heading">
+
+    <div>
+        <p class="eyebrow">REGISTRO</p>
+
+        <h1>Nueva solicitud</h1>
+
+        <p class="muted">
+            Completa la información para registrar un requerimiento de soporte.
+        </p>
+    </div>
+
+</div>
+
+
+<!-- DISTRIBUCIÓN DEL FORMULARIO -->
+<div class="form-layout">
+
+
+    <!-- FORMULARIO PRINCIPAL -->
+    <section class="panel form-panel">
+
+        <div class="panel-heading">
+
+            <div>
+                <h2>Información del solicitante</h2>
+
+                <p class="muted">
+                    Los campos marcados con * son obligatorios.
+                </p>
+            </div>
+
+            <span class="step-badge">
+                01 / 01
+            </span>
+
+        </div>
+
+
+        <form id="requestForm">
+
+            <div class="form-grid">
+
+
+                <!-- NOMBRE -->
+                <div class="field">
+
+                    <label for="solicitante">
+                        Nombre del solicitante *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="solicitante"
+                        name="solicitante"
+                        required
+                        placeholder="Ej. Laura Gómez"
+                    >
+
+                </div>
+
+
+                <!-- ROL -->
+                <div class="field">
+
+                    <label for="rol">
+                        Rol del solicitante *
+                    </label>
+
+                    <select
+                        id="rol"
+                        name="rol"
+                        required
+                    >
+
+                        <option value="">
+                            Selecciona un rol
+                        </option>
+
+                        <option value="Estudiante">
+                            Estudiante
+                        </option>
+
+                        <option value="Docente">
+                            Docente
+                        </option>
+
+                        <option value="Administrativo">
+                            Administrativo
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- TIPO DE SOLICITUD -->
+                <div class="field">
+
+                    <label for="tipo">
+                        Tipo de solicitud *
+                    </label>
+
+                    <select
+                        id="tipo"
+                        name="tipo"
+                        required
+                    >
+
+                        <option value="">
+                            Selecciona una categoría
+                        </option>
+
+                        <option value="Hardware">
+                            Hardware
+                        </option>
+
+                        <option value="Software">
+                            Software
+                        </option>
+
+                        <option value="Conectividad">
+                            Conectividad
+                        </option>
+
+                        <option value="Acceso">
+                            Acceso
+                        </option>
+
+                        <option value="Otro">
+                            Otro
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- CORREO -->
+                <div class="field">
+
+                    <label for="contacto">
+                        Correo institucional
+                    </label>
+
+                    <input
+                        type="email"
+                        id="contacto"
+                        name="contacto"
+                        placeholder="usuario@universidad.edu.co"
+                    >
+
+                </div>
+
+
+                <!-- DESCRIPCIÓN -->
+                <div class="field full">
+
+                    <label for="descripcion">
+                        Descripción del requerimiento *
+                    </label>
+
+                    <textarea
+                        id="descripcion"
+                        name="descripcion"
+                        rows="5"
+                        required
+                        minlength="10"
+                        placeholder="Describe el problema o requerimiento con el mayor detalle posible..."
+                    ></textarea>
+
+                    <small class="field-hint">
+                        Incluye mensajes de error, equipo o servicio afectado si aplica.
+                    </small>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- BOTONES -->
+            <div class="form-actions">
+
+                <a
+                    class="btn btn-light"
+                    href="{{ url_for('solicitudes') }}"
+                >
+                    Cancelar
+                </a>
+
+
+                <button
+                    class="btn btn-primary"
+                    type="submit"
+                >
+                    Registrar solicitud →
+                </button>
+
+            </div>
+
+
+            <!-- MENSAJE DE RESULTADO -->
+            <p
+                class="form-feedback"
+                id="formFeedback"
+                role="status"
+            ></p>
+
+
+        </form>
+
+    </section>
+
+
+
+    <!-- PANEL INFORMATIVO -->
+    <aside class="info-panel">
+
+        <div class="info-symbol">
+            ✦
+        </div>
+
+        <h3>Antes de registrar</h3>
+
+        <p>
+            Procura describir claramente la situación para facilitar
+            el proceso de atención.
+        </p>
+
+
+        <ul>
+
+            <li>
+                Verifica que tus datos estén correctos.
+            </li>
+
+            <li>
+                Selecciona la categoría que mejor describa el caso.
+            </li>
+
+            <li>
+                Evita registrar dos veces el mismo requerimiento.
+            </li>
+
+        </ul>
+
+
+        <div class="info-note">
+
+            Al registrar, la solicitud iniciará con estado
+
+            <strong>Pendiente</strong>.
+
+        </div>
+
+    </aside>
+
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script src="{{ url_for('static', filename='js/registro.js') }}"></script>
+
+{% endblock %}

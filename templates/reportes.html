@@ -1,0 +1,370 @@
+{% extends "base.html" %}
+
+{% block title %}Reportes | SoliEduc{% endblock %}
+
+{% block breadcrumb %}Reportes{% endblock %}
+
+{% block content %}
+
+<!-- ENCABEZADO -->
+<div class="page-heading">
+
+    <div>
+        <p class="eyebrow">ANÁLISIS DEL SISTEMA</p>
+
+        <h1>Reportes y estadísticas</h1>
+
+        <p class="muted">
+            Consulta indicadores y resultados de la gestión de soporte técnico.
+        </p>
+    </div>
+
+    <button class="btn btn-light" type="button" onclick="window.print()">
+        ↓ Imprimir reporte
+    </button>
+
+</div>
+
+
+<!-- INDICADORES -->
+<div class="stats-grid">
+
+    <article class="stat-card">
+
+        <div class="stat-top">
+            <span>Total registradas</span>
+            <span class="stat-icon purple">▤</span>
+        </div>
+
+        <strong class="stat-number" id="reportTotal">0</strong>
+
+        <small class="stat-foot">
+            Solicitudes acumuladas
+        </small>
+
+    </article>
+
+
+    <article class="stat-card">
+
+        <div class="stat-top">
+            <span>Resueltas</span>
+            <span class="stat-icon green">✓</span>
+        </div>
+
+        <strong class="stat-number" id="reportResolved">0</strong>
+
+        <small class="stat-foot">
+            Casos solucionados
+        </small>
+
+    </article>
+
+
+    <article class="stat-card">
+
+        <div class="stat-top">
+            <span>Pendientes</span>
+            <span class="stat-icon amber">◷</span>
+        </div>
+
+        <strong class="stat-number" id="reportPending">0</strong>
+
+        <small class="stat-foot">
+            Requieren atención
+        </small>
+
+    </article>
+
+
+    <article class="stat-card">
+
+        <div class="stat-top">
+            <span>Canceladas</span>
+            <span class="stat-icon red">×</span>
+        </div>
+
+        <strong class="stat-number" id="reportCancelled">0</strong>
+
+        <small class="stat-foot">
+            Solicitudes canceladas
+        </small>
+
+    </article>
+
+</div>
+
+
+<!-- GRÁFICOS -->
+<div class="content-grid report-grid">
+
+    <!-- ESTADOS -->
+    <section class="panel report-panel">
+
+        <div class="panel-heading">
+
+            <div>
+                <h2>Solicitudes por estado</h2>
+
+                <p class="muted">
+                    Distribución de los requerimientos registrados.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="bar-chart">
+
+            <div class="bar-item">
+
+                <div class="bar-label">
+                    <span>Pendientes</span>
+                    <strong id="barPendingCount">0</strong>
+                </div>
+
+                <div class="bar-track">
+                    <div
+                        class="bar-fill pending-fill"
+                        id="barPending"
+                        style="width: 0%;"
+                    ></div>
+                </div>
+
+            </div>
+
+
+            <div class="bar-item">
+
+                <div class="bar-label">
+                    <span>En atención</span>
+                    <strong id="barProgressCount">0</strong>
+                </div>
+
+                <div class="bar-track">
+                    <div
+                        class="bar-fill progress-fill"
+                        id="barProgress"
+                        style="width: 0%;"
+                    ></div>
+                </div>
+
+            </div>
+
+
+            <div class="bar-item">
+
+                <div class="bar-label">
+                    <span>Resueltas</span>
+                    <strong id="barResolvedCount">0</strong>
+                </div>
+
+                <div class="bar-track">
+                    <div
+                        class="bar-fill resolved-fill"
+                        id="barResolved"
+                        style="width: 0%;"
+                    ></div>
+                </div>
+
+            </div>
+
+
+            <div class="bar-item">
+
+                <div class="bar-label">
+                    <span>Canceladas</span>
+                    <strong id="barCancelledCount">0</strong>
+                </div>
+
+                <div class="bar-track">
+                    <div
+                        class="bar-fill cancelled-fill"
+                        id="barCancelled"
+                        style="width: 0%;"
+                    ></div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TIPOS DE SOLICITUD -->
+    <section class="panel report-panel">
+
+        <div class="panel-heading">
+
+            <div>
+                <h2>Solicitudes por categoría</h2>
+
+                <p class="muted">
+                    Clasificación por tipo de requerimiento.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="category-stat-list">
+
+            <div class="category-stat">
+
+                <div class="category-stat-icon purple">
+                    ◈
+                </div>
+
+                <div class="category-stat-info">
+                    <strong>Hardware</strong>
+                    <small>Equipos y dispositivos</small>
+                </div>
+
+                <strong class="category-value" id="categoryHardware">0</strong>
+
+            </div>
+
+
+            <div class="category-stat">
+
+                <div class="category-stat-icon blue">
+                    ▣
+                </div>
+
+                <div class="category-stat-info">
+                    <strong>Software</strong>
+                    <small>Aplicaciones y programas</small>
+                </div>
+
+                <strong class="category-value" id="categorySoftware">0</strong>
+
+            </div>
+
+
+            <div class="category-stat">
+
+                <div class="category-stat-icon green">
+                    ◉
+                </div>
+
+                <div class="category-stat-info">
+                    <strong>Conectividad</strong>
+                    <small>Redes e internet</small>
+                </div>
+
+                <strong class="category-value" id="categoryConnectivity">0</strong>
+
+            </div>
+
+
+            <div class="category-stat">
+
+                <div class="category-stat-icon amber">
+                    ◷
+                </div>
+
+                <div class="category-stat-info">
+                    <strong>Acceso</strong>
+                    <small>Usuarios y credenciales</small>
+                </div>
+
+                <strong class="category-value" id="categoryAccess">0</strong>
+
+            </div>
+
+
+            <div class="category-stat">
+
+                <div class="category-stat-icon purple">
+                    •
+                </div>
+
+                <div class="category-stat-info">
+                    <strong>Otro</strong>
+                    <small>Otros requerimientos</small>
+                </div>
+
+                <strong class="category-value" id="categoryOther">0</strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- RESUMEN DE RESULTADOS -->
+<section class="panel summary-panel">
+
+    <div class="panel-heading">
+
+        <div>
+            <h2>Resumen de gestión</h2>
+
+            <p class="muted">
+                Indicadores generales del funcionamiento del sistema.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="summary-grid">
+
+        <div class="summary-item">
+
+            <span class="summary-icon green">✓</span>
+
+            <div>
+                <strong id="percentageResolved">0 %</strong>
+                <small>Solicitudes resueltas</small>
+            </div>
+
+        </div>
+
+
+        <div class="summary-item">
+
+            <span class="summary-icon amber">◷</span>
+
+            <div>
+                <strong id="percentagePending">0 %</strong>
+                <small>Solicitudes pendientes</small>
+            </div>
+
+        </div>
+
+
+        <div class="summary-item">
+
+            <span class="summary-icon blue">⚙</span>
+
+            <div>
+                <strong id="percentageProgress">0 %</strong>
+                <small>Solicitudes en atención</small>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- INFORMACIÓN -->
+<div class="report-disclaimer">
+
+    <span>ⓘ</span>
+
+    <p>
+        Los indicadores se calculan a partir de las solicitudes
+        almacenadas en el sistema, utilizando la lista enlazada
+        y las operaciones de consulta implementadas en Python.
+    </p>
+
+</div>
+
+{% endblock %}
